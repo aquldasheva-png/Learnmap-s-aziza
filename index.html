@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LEARNMAP</title>
+<style>
+:root{--bg:#f6f4ff;--card:#fff;--tx:#1b1740;--mu:#6b6890;--ac:#6c4cf5;--ac2:#ff7a59;--ok:#12a36b;--bad:#e5484d;--bd:#e4e0fa;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0d22;--card:#1a1736;--tx:#f1efff;--mu:#a29fcb;--bd:#2e2a57;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f0d22;--card:#1a1736;--tx:#f1efff;--mu:#a29fcb;--bd:#2e2a57;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+.logo{font-weight:800;letter-spacing:.08em;color:var(--ac);margin-bottom:18px}
+.hero{background:linear-gradient(135deg,#6c4cf5,#ff7a59);color:#fff;border-radius:24px;padding:28px 22px}
+.hero h1{margin:0 0 10px;font-size:28px;line-height:1.15}.hero p{margin:0 0 20px;opacity:.92}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;margin-top:14px}
+.btn{display:inline-block;border:0;border-radius:14px;padding:14px 22px;font:600 16px inherit;background:var(--ac);color:#fff;cursor:pointer}
+.hero .btn{background:#fff;color:#4a2fd1}.btn:disabled{opacity:.4}
+.ghost{background:transparent;color:var(--ac);border:1px solid var(--bd)}
+.feat{display:flex;gap:12px;align-items:flex-start}.feat b{display:block}.feat span{color:var(--mu);font-size:14px}
+.ic{font-size:26px}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
+.goals{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 18px}
+.g{border:2px solid var(--bd);background:var(--card);border-radius:16px;padding:14px 10px;text-align:center;cursor:pointer;color:var(--tx);font:600 14px inherit}
+.g i{display:block;font-size:28px;font-style:normal;margin-bottom:4px}.g.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,var(--card))}
+.bar{height:8px;border-radius:8px;background:var(--bd);overflow:hidden;margin:6px 0 16px}.bar div{height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .3s}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--ac) 15%,transparent);color:var(--ac);margin-right:6px}
+.q{font-size:20px;font-weight:700;margin:12px 0}
+.o{display:block;width:100%;text-align:left;padding:14px;margin-bottom:10px;border:2px solid var(--bd);border-radius:14px;background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
+.o.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}.o.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card))}
+.ex{font-size:14px;color:var(--mu);margin:4px 0 14px}
+.sk{margin:10px 0}.sk div.r{display:flex;justify-content:space-between;font-weight:600;font-size:14px}
+.wk{border-left:4px solid var(--ac2);padding:4px 0 4px 12px;margin:12px 0}.wk small{color:var(--mu)}
+h2{margin:0 0 6px}.hide{display:none}.mu{color:var(--mu);font-size:14px}
+.top{display:flex;justify-content:space-between;align-items:center}
+</style></head><body><div class="w">
+<div class="top"><div class="logo">LEARNMAP</div><button class="btn ghost" style="padding:6px 12px;font-size:13px" id="th">Theme</button></div>
+
+<section id="s0">
+ <div class="hero"><h1>Not one test for everyone. A map built for your goal.</h1>
+ <p>A doctor doesn’t send an ENT patient and a dental patient for the same checkup. LEARNMAP asks different questions depending on why you learn English.</p>
+ <button class="btn" onclick="go(1)">Start my learning map</button></div>
+ <div class="card feat"><div class="ic">🎯</div><div><b>Goal-based check</b><span>IELTS, work, travel, study abroad or daily speaking – each gets its own questions.</span></div></div>
+ <div class="card feat"><div class="ic">🗺️</div><div><b>Your 4-week roadmap</b><span>Built from your weakest skill and your goal.</span></div></div>
+ <div class="card feat"><div class="ic">🔍</div><div><b>Weakness report</b><span>Every mistake explained with a corrected example.</span></div></div>
+ <p class="mu">MVP: rule-based checks, no live AI. Writing, speaking and listening are not assessed yet.</p>
+</section>
+
+<section id="s1" class="hide">
+ <h2>Tell us about you</h2><p class="mu">Your name and the one goal that matters most.</p>
+ <input id="nm" placeholder="Your name" maxlength="30">
+ <div class="goals" id="gl"></div>
+ <button class="btn" id="cont" disabled onclick="start()">Continue to level check</button>
+</section>
+
+<section id="s2" class="hide">
+ <div class="mu" id="pc"></div><div class="bar"><div id="pb"></div></div>
+ <div class="card"><span class="tag" id="sk"></span><span class="tag" id="gt" style="background:color-mix(in srgb,var(--ac2) 18%,transparent);color:var(--ac2)"></span>
+ <div class="q" id="qq"></div><div id="op"></div><div class="ex" id="ex"></div>
+ <button class="btn hide" id="nx" onclick="next()">Next</button></div>
+</section>
+
+<section id="s3" class="hide">
+ <h2 id="rh"></h2><p class="mu" id="rs"></p>
+ <div class="card" id="rb"></div>
+ <div class="card"><h2>Your 4-week roadmap</h2><div id="rm"></div></div>
+ <div class="card"><h2>Weakness report</h2><div id="wr"></div></div>
+ <button class="btn ghost" style="margin-top:14px" onclick="go(1)">Try another goal</button>
+</section>
+</div>
+<script>
+var G={ielts:["🎓","IELTS / Exam"],work:["💼","Career & Work"],travel:["✈️","Travel"],abroad:["🌍","Study abroad"],daily:["💬","Daily speaking"]};
+var CORE=[["Grammar","She ___ to school every day.",["go","goes","going"],1,"With he/she/it in the present simple, add -s: She goes."],
+["Grammar","If I ___ more time, I would travel more.",["have","had","will have"],1,"Second conditional: if + past simple, would + verb."],
+["Vocabulary","Closest meaning of “reluctant”:",["unwilling","eager","tired"],0,"Reluctant = not wanting to do something."],
+["Reading","“Ali missed the bus, so he walked. He arrived ten minutes late.” Why was Ali late?",["He woke up late","He missed the bus","He lost his bag"],1,"The text says he missed the bus and had to walk."]];
+var BY={
+ielts:[["Grammar","The graph ___ a sharp rise in 2020.",["illustrate","illustrates","illustrating"],1,"Singular subject “graph” takes illustrates."],
+["Vocabulary","Formal synonym of “show” in an essay:",["demonstrate","tell","look"],0,"Demonstrate is the academic choice."],
+["Grammar","Despite ___ hard, he failed the test.",["to study","study","studying"],2,"After “despite” use a noun or -ing form."],
+["Reading","“Cities have grown, yet rural populations remain large.” What does “yet” show?",["Contrast","Result","Time"],0,"Yet links two opposite ideas."]],
+work:[["Grammar","Please find the report ___ to this email.",["attached","attaching","attach"],0,"“Attached” is the standard business phrase."],
+["Vocabulary","“Deadline” means:",["The last time to finish","The start of a project","A meeting room"],0,"A deadline is the final time for completing a task."],
+["Grammar","I look forward to ___ from you.",["hear","hearing","heard"],1,"“Look forward to” is followed by -ing."],
+["Reading","“Team, the meeting moved from 3pm to 4pm. Same room.” When is the meeting?",["3pm","4pm","Tomorrow"],1,"It was moved to 4pm."]],
+travel:[["Grammar","Could you tell me where ___?",["is the station","the station is","station is"],1,"Indirect questions keep normal word order: where the station is."],
+["Vocabulary","A “boarding pass” is used to:",["Book a hotel","Rent a car","Get on a plane"],2,"You show it at the gate to board."],
+["Grammar","I’d like ___ a room for two nights.",["to book","booking","book"],0,"Would like + to + verb."],
+["Reading","“Breakfast is served 7–10am on the second floor.” Where is breakfast?",["Lobby","Second floor","Roof"],1,"The text gives the second floor."]],
+abroad:[["Grammar","I am interested ___ studying engineering.",["on","at","in"],2,"Interested in."],
+["Vocabulary","A “scholarship” is:",["Money awarded for study","A type of exam","A dorm room"],0,"Scholarships fund your education."],
+["Grammar","I have lived here ___ 2020.",["for","since","from"],1,"Since + a point in time."],
+["Reading","“Applications close 1 March; late forms are not accepted.” You apply on 2 March. What happens?",["Accepted","Rejected","Discounted"],1,"Late forms are not accepted."]],
+daily:[["Grammar","How ___ you doing today?",["is","do","are"],2,"“How are you doing” uses are."],
+["Vocabulary","“Grab a bite” means:",["Eat something quickly","Hit someone","Carry food"],0,"A casual phrase for a quick meal."],
+["Grammar","She is ___ than her brother.",["more tall","taller","tallest"],1,"Short adjectives take -er for comparison."],
+["Reading","“Can’t talk now, I’m in a meeting. Call you back at 6.” What will the speaker do?",["Meet at 6","Text now","Call at 6"],2,"They promise to call back at 6."]]};
+var goal="",name="",Q=[],i=0,res=[];
+function $(x){return document.getElementById(x)}
+function go(n){for(var k=0;k<4;k++)$("s"+k).classList.toggle("hide",k!==n);scrollTo(0,0)}
+var gl=$("gl");Object.keys(G).forEach(function(k){var b=document.createElement("button");b.className="g";b.innerHTML="<i>"+G[k][0]+"</i>"+G[k][1];b.onclick=function(){goal=k;[].forEach.call(gl.children,function(c){c.classList.remove("on")});b.classList.add("on");chk()};gl.appendChild(b)});
+$("nm").oninput=chk;function chk(){$("cont").disabled=!(goal&&$("nm").value.trim())}
+function start(){name=$("nm").value.trim();Q=BY[goal].concat(CORE.slice(0,3),[CORE[3]]);i=0;res=[];go(2);show()}
+function show(){var q=Q[i];$("pc").textContent="Question "+(i+1)+" of "+Q.length;$("pb").style.width=(i/Q.length*100)+"%";$("sk").textContent=q[0];$("gt").textContent=i<4?G[goal][1]:"Core";$("qq").textContent=q[1];$("ex").textContent="";$("nx").classList.add("hide");$("nx").textContent=i==Q.length-1?"See my map":"Next";
+ var o=$("op");o.innerHTML="";q[2].forEach(function(t,j){var b=document.createElement("button");b.className="o";b.textContent=t;b.onclick=function(){pick(j)};o.appendChild(b)})}
+function pick(j){var q=Q[i],c=q[3];[].forEach.call($("op").children,function(b,k){b.disabled=true;if(k==c)b.classList.add("ok");else if(k==j)b.classList.add("no")});
+ res.push({s:q[0],q:q[1],ok:j==c,a:q[2][c],e:q[4]});$("ex").textContent=(j==c?"Correct. ":"Not quite. ")+q[4];$("nx").classList.remove("hide")}
+function next(){i++;if(i<Q.length)show();else report()}
+function report(){var S={Grammar:[0,0],Vocabulary:[0,0],Reading:[0,0]};res.forEach(function(r){S[r.s][1]++;if(r.ok)S[r.s][0]++});
+ var tot=res.filter(function(r){return r.ok}).length,pct=Math.round(tot/res.length*100);
+ var lvl=pct>=85?"Upper-intermediate":pct>=60?"Intermediate":pct>=35?"Elementary+":"Beginner";
+ $("rh").textContent=name+", your level: "+lvl;$("rs").textContent=tot+" of "+res.length+" correct · goal: "+G[goal][1];
+ var h="",w="",wp=101;Object.keys(S).forEach(function(k){var p=Math.round(S[k][0]/S[k][1]*100);if(p<wp){wp=p;w=k}h+='<div class="sk"><div class="r"><span>'+k+'</span><span>'+p+'%</span></div><div class="bar" style="margin:4px 0"><div style="width:'+p+'%"></div></div></div>'});
+ $("rb").innerHTML=h;
+ var F={ielts:["Academic phrases & linking words","Task 1 / Task 2 sentence patterns","Reading skimming drills","Mock test & review"],work:["Email openers & closers","Meeting phrases","Polite requests & reports","Mock email + call"],travel:["Airport & hotel dialogues","Asking for directions","Ordering & problem-solving","Role-play a full trip"],abroad:["Application vocabulary","Introducing yourself & interviews","Academic reading","Mock admission interview"],daily:["Small talk starters","Common phrasal verbs","Short real conversations","Free chat practice"]}[goal];
+ var rm="";F.forEach(function(t,k){rm+='<div class="wk"><b>Week '+(k+1)+': '+t+'</b><br><small>Daily 15 min · extra focus on '+w+'</small></div>'});$("rm").innerHTML=rm;
+ var bad=res.filter(function(r){return!r.ok}),x="";
+ if(!bad.length)x='<p>No mistakes. Excellent! Your roadmap will push you to harder material.</p>';
+ bad.forEach(function(r){x+='<div class="wk"><span class="tag">'+r.s+'</span><br>'+r.q+'<br><small>Correct: <b>'+r.a+'</b>. '+r.e+'</small></div>'});
+ $("wr").innerHTML=x;go(3)}
+$("th").onclick=function(){var d=document.documentElement,dk=d.dataset.theme?d.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;d.dataset.theme=dk?"light":"dark"};
+</script></body></html>
